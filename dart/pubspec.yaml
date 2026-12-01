@@ -1,0 +1,14 @@
+name: bank_platform_client
+description: Client for the bank platform API (payouts, collections, accounts, webhooks).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  crypto: ^3.0.0
+  http: ^1.0.0
+
+dev_dependencies:
+  test: ^1.24.0

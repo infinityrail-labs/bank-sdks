@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+# These run the offline tests only (signature checks and so on). The live tests need a running
+# bank-platform server and a test API key: see the README.
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node --test js/test.mjs
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -c "import ast,sys; ast.parse(open('python/bank_client.py').read())"
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: cd dart && dart pub get && dart analyze && dart test

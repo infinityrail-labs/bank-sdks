@@ -1,0 +1,10 @@
+{
+  "name": "bank-platform-client",
+  "version": "1.0.0",
+  "description": "Client for the bank platform API (payouts, collections, accounts, webhooks)",
+  "type": "module",
+  "main": "bank-client.mjs",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test.mjs" },
+  "license": "UNLICENSED"
+}
