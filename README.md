@@ -26,3 +26,6 @@ The live tests need a running bank-platform server and a **test** API key.
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Contributing and security
+See [CONTRIBUTING.md](CONTRIBUTING.md) to help, and [SECURITY.md](SECURITY.md) to report a vulnerability privately. License: [MIT](LICENSE).
