@@ -89,6 +89,10 @@ export class BankClient {
   setKyc(customerId, status) {
     return this.#request("POST", `/v1/customers/${customerId}/kyc`, { body: { status } });
   }
+  /** A daily cap across ALL of the customer's accounts of one currency (minor units). null removes it. */
+  setCustomerLimit(customerId, dailyLimitMinor) {
+    return this.#request("PUT", `/v1/customers/${customerId}/limits`, { body: { daily_limit_minor: dailyLimitMinor } });
+  }
   createAccount(customerId, currency, label = null) {
     return this.#request("POST", `/v1/customers/${customerId}/accounts`, { body: { currency, label } });
   }

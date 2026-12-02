@@ -91,6 +91,10 @@ class BankClient:
         """status: unverified, pending, verified or rejected (rejected freezes the customer's accounts)."""
         return self._request("POST", f"/v1/customers/{customer_id}/kyc", {"status": status})
 
+    def set_customer_limit(self, customer_id, daily_limit_minor):
+        """A daily cap across ALL of the customer's accounts of one currency (minor units). None removes it."""
+        return self._request("PUT", f"/v1/customers/{customer_id}/limits", {"daily_limit_minor": daily_limit_minor})
+
     def create_account(self, customer_id, currency, label=None):
         return self._request("POST", f"/v1/customers/{customer_id}/accounts", {"currency": currency, "label": label})
 

@@ -105,6 +105,9 @@ class BankClient {
       _list(_request('GET', '/v1/customers${_page(limit, before)}'));
   Future<Json> setKyc(String customerId, String status) =>
       _object(_request('POST', '/v1/customers/$customerId/kyc', body: {'status': status}));
+  /// A daily cap across ALL of the customer's accounts of one currency (minor units). null removes it.
+  Future<Json> setCustomerLimit(String customerId, int? dailyLimitMinor) => _object(
+      _request('PUT', '/v1/customers/$customerId/limits', body: {'daily_limit_minor': dailyLimitMinor}));
   Future<Json> createAccount(String customerId, String currency, {String? label}) =>
       _object(_request('POST', '/v1/customers/$customerId/accounts', body: {'currency': currency, 'label': label}));
   Future<Json> getAccount(String accountId) => _object(_request('GET', '/v1/accounts/$accountId'));
