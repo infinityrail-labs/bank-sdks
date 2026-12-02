@@ -23,3 +23,6 @@ BANK_BASE=http://127.0.0.1:8080 BANK_TEST_KEY=bk_test_... node --test js/test.mj
 cd dart && dart test
 ```
 The live tests need a running bank-platform server and a **test** API key.
+
+## License
+MIT. See [LICENSE](LICENSE).

@@ -6,5 +6,5 @@
   "main": "bank-client.mjs",
   "engines": { "node": ">=18" },
   "scripts": { "test": "node --test test.mjs" },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
